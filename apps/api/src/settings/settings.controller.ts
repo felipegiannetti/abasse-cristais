@@ -29,6 +29,12 @@ class UpdateSettingsDto {
   @IsOptional()
   @IsObject()
   templates?: Record<string, unknown>;
+
+  // { locale: string[] } — shape and content are checked by SettingsService.normalizeMarquee, which also
+  // enforces the known locale names and a count/length cap per item.
+  @IsOptional()
+  @IsObject()
+  marquee?: Record<string, unknown>;
 }
 
 /** Read by the public site (which contact channels every button uses). */

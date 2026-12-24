@@ -19,6 +19,8 @@ export type TemplateKey = (typeof TEMPLATE_KEYS)[number];
 export type TemplateOverrides = Partial<Record<TemplateKey, string>>;
 export type TemplatesMap = Partial<Record<Locale, TemplateOverrides>>;
 
+export type MarqueeMap = Partial<Record<Locale, string[]>>;
+
 /** The site's built-in text for a template field, before any admin customization. */
 export function defaultTemplate(locale: Locale, key: TemplateKey): string {
   const m = getPublicMessages(locale);
@@ -42,6 +44,11 @@ export function defaultTemplate(locale: Locale, key: TemplateKey): string {
   }
 }
 
+/** The site's built-in marquee list for a language, before any admin customization. */
+export function defaultMarquee(locale: Locale): string[] {
+  return getPublicMessages(locale).home.marquee;
+}
+
 /**
  * Returns a NEW messages object with any admin-customized template text merged in — never mutates
  * `messages` (it's the shared, module-level dictionary; every request for this locale reuses it).
@@ -62,4 +69,13 @@ export function applyTemplateOverrides(messages: Messages, overrides: TemplateOv
   if (overrides.emailProduct) email.product = overrides.emailProduct;
 
   return { ...messages, whatsapp, sms, email };
+}
+
+/**
+ * Returns a NEW messages object with the admin's customized home-page marquee list swapped in —
+ * never mutates `messages`. An empty (or missing) override leaves the site's built-in default list.
+ */
+export function applyMarqueeOverride(messages: Messages, override: string[] | undefined): Messages {
+  if (!override || override.length === 0) return messages;
+  return { ...messages, home: { ...messages.home, marquee: override } };
 }

@@ -507,7 +507,7 @@ export function SaleForm() {
               <div className="flex justify-between"><dt className="text-pearl/55">Subtotal</dt><dd className="tabular-nums text-pearl">{usd(subtotal)}</dd></div>
               <div className="flex justify-between"><dt className="text-pearl/55">Desconto</dt><dd className="tabular-nums text-pearl">− {usd(discountCents)}</dd></div>
               <div className="flex justify-between"><dt className="flex items-center gap-1.5 text-pearl/55"><IconTruck className="h-4 w-4" /> Frete</dt><dd className="tabular-nums text-pearl">{usd(shippingCents)}</dd></div>
-              <div className="flex items-baseline justify-between border-t border-white/10 pt-3"><dt className="font-semibold text-pearl">Total</dt><dd className="font-display text-3xl text-gold-300 tabular-nums">{usd(total)}</dd></div>
+              <div className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-3"><dt className="shrink-0 font-semibold text-pearl">Total</dt><dd className="min-w-0 break-words font-display text-3xl text-gold-300 tabular-nums">{usd(total)}</dd></div>
               {paidCurrency === 'BRL' && fx && (
                 <div className="flex justify-between"><dt className="text-pearl/55">Recebido em reais</dt><dd className="tabular-nums text-pearl">{brl(parsePriceToCents(paidReais) ?? Math.round(total * fx.rate))}</dd></div>
               )}

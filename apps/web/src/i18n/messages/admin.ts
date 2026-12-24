@@ -205,7 +205,7 @@ export const adminMessages = {
       optionalNote: 'Opcional: deixe em branco para ocultar o botão no site.',
       whatsapp: {
         title: 'Número do WhatsApp',
-        help: 'Todos os botões de WhatsApp do site (menu, botão flutuante, produtos, rodapé) abrem uma conversa com este número. Cole o número com o código do país, ou um link wa.me.',
+        help: 'Todos os botões de WhatsApp do site (menu, produtos, rodapé) abrem uma conversa com este número. Cole o número com o código do país, ou um link wa.me.',
         label: 'Número ou link do WhatsApp',
         placeholder: '+55 11 99999-9999',
         digitsOnly: 'Só os dígitos são salvos, por exemplo 5511999999999.',
@@ -245,7 +245,7 @@ export const adminMessages = {
         groupSms: 'SMS',
         groupEmail: 'E-mail',
         fields: {
-          whatsappGeneral: { label: 'Mensagem geral', hint: 'Usada no menu, no botão flutuante e no rodapé (quando o visitante não veio de um produto específico).' },
+          whatsappGeneral: { label: 'Mensagem geral', hint: 'Usada no menu e no rodapé (quando o visitante não veio de um produto específico).' },
           whatsappProduct: { label: 'Mensagem de um produto', hint: 'Usada nos botões de "Quero este cristal" do catálogo e da página do produto.' },
           smsGeneral: { label: 'Mensagem geral', hint: 'Mesmo uso do WhatsApp geral, mas para o botão de SMS.' },
           smsProduct: { label: 'Mensagem de um produto', hint: 'Mesmo uso do WhatsApp de produto, mas para o botão de SMS.' },
@@ -254,6 +254,15 @@ export const adminMessages = {
           emailGeneral: { label: 'Corpo do e-mail (geral)', hint: 'Texto do e-mail quando não é sobre um produto específico.' },
           emailProduct: { label: 'Corpo do e-mail (produto)', hint: 'Texto do e-mail nos botões de um produto.' },
         },
+      },
+      marquee: {
+        title: 'Faixa da página inicial',
+        help: 'A lista de nomes que passa rolando na página inicial, logo abaixo do topo. Coloque o que você realmente vende — um item por linha. Deixe em branco para usar a lista padrão do site. Cada idioma é editado separadamente.',
+        languageLabel: 'Idioma',
+        itemsLabel: 'Itens (um por linha)',
+        reset: 'Restaurar padrão',
+        previewLabel: 'Prévia',
+        tooMany: 'Máximo de {max} itens — os demais foram descartados.',
       },
     },
     team: {

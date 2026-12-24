@@ -104,9 +104,6 @@ export const es: PublicMessages = {
       text: 'Piezas naturales seleccionadas a mano. ¿Encontraste la tuya? Escríbenos por WhatsApp: atención directa, sin carrito y sin complicaciones.',
       explore: 'Explorar colección',
       whatsapp: 'Escribir por WhatsApp',
-      hintDrag: 'Arrastra para girar · toca el cristal',
-      hintChange: 'toca para cambiar',
-      variants: ['Cuarzo cristal', 'Champán', 'Zafiro', 'Amatista'],
     },
     marquee: [
       'Amatista',

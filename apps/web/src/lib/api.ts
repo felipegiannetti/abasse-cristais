@@ -1,7 +1,7 @@
 import { unstable_noStore as noStore } from 'next/cache';
 import { site } from '@/content/site';
 import { getMessages, type Locale, type Messages } from '@/i18n';
-import { applyTemplateOverrides, type TemplatesMap } from '@/i18n/templates';
+import { applyTemplateOverrides, type MarqueeMap, type TemplatesMap } from '@/i18n/templates';
 import type { CategoryCount, FxInfo, Product, ProductList } from './types';
 
 // Leitura pública feita no servidor (Server Components), com cache por tag.
@@ -100,6 +100,8 @@ export interface ContactSettings {
   email: string;
   /** admin-customized WhatsApp/SMS/email message text, sparse (only what was actually edited) */
   templates: TemplatesMap;
+  /** admin-customized home-page marquee list, sparse (only languages that were actually edited) */
+  marquee: MarqueeMap;
 }
 
 /**
@@ -107,7 +109,7 @@ export interface ContactSettings {
  * the database; the WhatsApp env variable is only a fallback for when nothing has been configured yet.
  */
 export async function fetchContact(): Promise<ContactSettings> {
-  const fallback: ContactSettings = { whatsapp: site.whatsapp, sms: '', email: '', templates: {} };
+  const fallback: ContactSettings = { whatsapp: site.whatsapp, sms: '', email: '', templates: {}, marquee: {} };
   try {
     const res = await fetch(`${API_URL}/settings/public`, { next: { revalidate: 60, tags: [SETTINGS_TAG] } });
     if (!res.ok) {
@@ -120,6 +122,7 @@ export async function fetchContact(): Promise<ContactSettings> {
       sms: /^\d{10,15}$/.test(data.sms ?? '') ? (data.sms as string) : '',
       email: typeof data.email === 'string' ? data.email : '',
       templates: data.templates && typeof data.templates === 'object' ? data.templates : {},
+      marquee: data.marquee && typeof data.marquee === 'object' ? data.marquee : {},
     };
   } catch {
     degraded();

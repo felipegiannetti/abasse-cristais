@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { site } from '@/content/site';
 import { getMessages, getPublicMessages, htmlLang, isLocale, locales, ogLocale } from '@/i18n';
 import { I18nProvider } from '@/i18n/provider';
-import { applyTemplateOverrides } from '@/i18n/templates';
+import { applyMarqueeOverride, applyTemplateOverrides } from '@/i18n/templates';
 import { fetchContact, fetchFx } from '@/lib/api';
 import '../globals.css';
 
@@ -57,9 +57,12 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   // prices are stored in dollars; only the Portuguese site needs the rate to show reais
   const [contact, fx] = await Promise.all([fetchContact(), locale === 'pt' ? fetchFx() : Promise.resolve(null)]);
-  // getPublicMessages returns the shared, module-level dictionary — applyTemplateOverrides returns a
-  // fresh object rather than mutating it, so other requests/locales are never affected.
-  const messages = applyTemplateOverrides(getPublicMessages(locale), contact.templates[locale]);
+  // getPublicMessages returns the shared, module-level dictionary — applyTemplateOverrides/applyMarqueeOverride
+  // each return a fresh object rather than mutating it, so other requests/locales are never affected.
+  const messages = applyMarqueeOverride(
+    applyTemplateOverrides(getPublicMessages(locale), contact.templates[locale]),
+    contact.marquee[locale],
+  );
 
   return (
     <html lang={htmlLang[locale]} className={`${display.variable} ${sans.variable}`} data-scroll-behavior="smooth">

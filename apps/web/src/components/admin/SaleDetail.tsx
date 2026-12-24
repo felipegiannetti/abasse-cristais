@@ -162,7 +162,7 @@ export function SaleDetail({ id }: { id: string }) {
               <div className="flex justify-between"><dt className="text-pearl/55">Subtotal</dt><dd className="tabular-nums text-pearl">{usd(sale.subtotalCents)}</dd></div>
               {sale.discountCents > 0 && <div className="flex justify-between"><dt className="text-pearl/55">Desconto</dt><dd className="tabular-nums text-pearl">− {usd(sale.discountCents)}</dd></div>}
               <div className="flex justify-between"><dt className="text-pearl/55">Frete</dt><dd className="tabular-nums text-pearl">{usd(sale.shippingCostCents)}</dd></div>
-              <div className="flex items-baseline justify-between pt-1"><dt className="font-semibold text-pearl">Total</dt><dd className="font-display text-3xl tabular-nums text-gold-300">{usd(sale.totalCents)}</dd></div>
+              <div className="flex items-baseline justify-between gap-3 pt-1"><dt className="shrink-0 font-semibold text-pearl">Total</dt><dd className="min-w-0 break-words font-display text-3xl tabular-nums text-gold-300">{usd(sale.totalCents)}</dd></div>
               {sale.paidCurrency === 'BRL' && sale.paidAmountCents != null && (
                 <div className="flex justify-between"><dt className="text-pearl/55">Recebido em reais</dt><dd className="tabular-nums text-pearl">{brl(sale.paidAmountCents)}{sale.fxRate ? <span className="ml-2 text-xs text-pearl/40">cotação {sale.fxRate.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}</span> : null}</dd></div>
               )}

@@ -105,9 +105,6 @@ export const pt: PublicMessages = {
       text: 'Peças naturais escolhidas a dedo. Encontrou a sua? É só chamar no WhatsApp — atendimento direto, sem carrinho e sem burocracia.',
       explore: 'Explorar coleção',
       whatsapp: 'Falar no WhatsApp',
-      hintDrag: 'Arraste para girar · toque no cristal',
-      hintChange: 'toque para trocar',
-      variants: ['Quartzo cristal', 'Champanhe', 'Safira', 'Ametista'],
     },
     marquee: [
       'Ametista',

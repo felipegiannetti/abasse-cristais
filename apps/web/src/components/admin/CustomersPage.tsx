@@ -161,8 +161,8 @@ export function CustomersPage() {
                 </div>
                 <p className="mt-3 truncate text-sm text-pearl/55">{[c.email, c.phone].filter(Boolean).join(' · ') || 'Sem contato'}</p>
                 <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/10 pt-4">
-                  <div><p className="text-xs uppercase tracking-wider text-pearl/40">Pedidos</p><p className="font-display text-2xl tabular-nums text-pearl">{c.orders ?? 0}</p></div>
-                  <div><p className="text-xs uppercase tracking-wider text-pearl/40">Total gasto</p><p className="font-display text-2xl tabular-nums text-gold-300">{usd(c.spentCents ?? 0)}</p></div>
+                  <div className="min-w-0"><p className="text-xs uppercase tracking-wider text-pearl/40">Pedidos</p><p className="break-words font-display text-2xl tabular-nums text-pearl">{c.orders ?? 0}</p></div>
+                  <div className="min-w-0"><p className="text-xs uppercase tracking-wider text-pearl/40">Total gasto</p><p className="break-words font-display text-2xl tabular-nums text-gold-300">{usd(c.spentCents ?? 0)}</p></div>
                 </div>
                 <p className="mt-2 text-xs text-pearl/40">{c.lastPurchaseAt ? `Última compra em ${fmtDate(c.lastPurchaseAt)}` : 'Ainda não comprou'}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -214,14 +214,16 @@ export function CustomersPage() {
               <ul className="max-h-[50vh] divide-y divide-white/[0.06] overflow-y-auto">
                 {dialog.customer.sales.map((s) => (
                   <li key={s.id}>
-                    <Link href={href(`/admin/sales/${s.id}`)} className="flex items-center gap-3 py-3 transition-colors hover:text-gold-300">
-                      <span className="w-14 font-display text-lg text-gold-300">#{s.number}</span>
-                      <span className="min-w-0 flex-1">
+                    <Link href={href(`/admin/sales/${s.id}`)} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 py-3 transition-colors hover:text-gold-300">
+                      <span className="w-14 shrink-0 font-display text-lg text-gold-300">#{s.number}</span>
+                      <span className="min-w-40 flex-1">
                         <span className="block truncate text-sm text-pearl">{s.items.map((i) => `${i.productName} ${i.mode === 'WEIGHT' ? formatGrams(i.quantity) : `×${i.quantity}`}`).join(' · ')}</span>
                         <span className="text-xs text-pearl/45">{fmtDate(s.soldAt)}{s.shippingMethod ? ` · ${s.shippingMethod}` : ''}{s.trackingCode ? ` · ${s.trackingCode}` : ''}</span>
                       </span>
-                      <span className={`rounded-md border px-2.5 py-0.5 text-xs font-semibold ${STATUS_STYLE[s.status]}`}>{STATUS_LABELS[s.status]}</span>
-                      <span className="w-24 text-right text-sm font-semibold tabular-nums text-pearl">{usd(s.totalCents)}</span>
+                      <span className="ml-auto flex shrink-0 items-center gap-2">
+                        <span className={`rounded-md border px-2.5 py-0.5 text-xs font-semibold ${STATUS_STYLE[s.status]}`}>{STATUS_LABELS[s.status]}</span>
+                        <span className="break-words text-right text-sm font-semibold tabular-nums text-pearl">{usd(s.totalCents)}</span>
+                      </span>
                     </Link>
                   </li>
                 ))}

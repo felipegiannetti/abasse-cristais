@@ -42,11 +42,11 @@ function greeting(m: ReturnType<typeof useI18n>['m']) {
 function StatCard({ icon, label, children, accent }: { icon: ReactNode; label: string; children: ReactNode; accent?: boolean }) {
   return (
     <motion.div variants={item}>
-      <div className={`relative glass-strong h-full rounded-3xl p-5 ${accent ? 'gold-border' : ''}`}>
+      <div className={`relative glass-strong h-full min-w-0 rounded-3xl p-5 ${accent ? 'gold-border' : ''}`}>
         <div className="flex items-center justify-between">
           <span className="grid h-10 w-10 place-items-center rounded-2xl bg-gold-400/15 text-gold-300">{icon}</span>
           </div>
-        <p className="mt-5 font-display text-3xl font-semibold leading-none tabular-nums text-pearl">{children}</p>
+        <p className="mt-5 break-words font-display text-3xl font-semibold leading-none tabular-nums text-pearl">{children}</p>
         <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-pearl/45">{label}</p>
       </div>
     </motion.div>
@@ -195,9 +195,9 @@ export function Dashboard() {
 
       <motion.div variants={item}>
         <div className="relative glass-strong flex flex-wrap items-center justify-between gap-4 rounded-3xl px-6 py-5">
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-pearl/45">{t.value}</p>
-            <p className="mt-1 font-display text-3xl font-semibold tabular-nums text-gold-300">
+            <p className="mt-1 break-words font-display text-3xl font-semibold tabular-nums text-gold-300">
               {formatPrice(Math.round(stats.availableValueCents), locale, m)}
             </p>
           </div>

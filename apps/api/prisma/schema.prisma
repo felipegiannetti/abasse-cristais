@@ -94,6 +94,9 @@ model SiteSettings {
   // Admin-customized WhatsApp/SMS/email message text, per language: { en: { whatsappGeneral: "...", ... }, pt: {...}, es: {...} }.
   // A key that is absent (or was cleared) falls back to the site's built-in default text for that language.
   messageTemplates Json @default("{}")
+  // Admin-customized scrolling marquee on the home page, per language: { en: ["Amethyst", ...], pt: [...], es: [...] }.
+  // A language absent (or cleared to an empty list) falls back to the site's built-in default list.
+  marquee Json @default("{}")
   updatedAt DateTime @updatedAt
 }
 

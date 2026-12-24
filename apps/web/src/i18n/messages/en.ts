@@ -103,9 +103,6 @@ export const en = {
       text: 'Natural pieces, hand-picked. Found yours? Just message us on WhatsApp — direct service, no cart and no hassle.',
       explore: 'Explore collection',
       whatsapp: 'Chat on WhatsApp',
-      hintDrag: 'Drag to spin · tap the crystal',
-      hintChange: 'tap to change',
-      variants: ['Clear quartz', 'Champagne', 'Sapphire', 'Amethyst'],
     },
     marquee: [
       'Amethyst',

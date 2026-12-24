@@ -148,11 +148,64 @@ function parseStoredTemplates(value: unknown): TemplatesMap {
   }
 }
 
+// The scrolling list of names on the home page. Mirrors `m.home.marquee` in
+// apps/web/src/i18n/messages/{en,pt,es}.ts — an admin override replaces that array wholesale for the language.
+const MAX_MARQUEE_ITEMS = 24;
+const MAX_MARQUEE_ITEM_LEN = 40;
+
+export type MarqueeMap = Partial<Record<TemplateLocale, string[]>>;
+
+const invalidMarquee = (detail: string) =>
+  new BadRequestException({ code: 'INVALID_MARQUEE', message: `Invalid marquee list: ${detail}` });
+
+/**
+ * Validates the admin's { locale: string[] } payload against the known locales, trims each item and
+ * enforces a count/length cap. An empty (or all-whitespace/empty) list for a locale clears that
+ * override, so the site falls back to its built-in default list for that language.
+ */
+export function normalizeMarquee(input: unknown): MarqueeMap {
+  if (input === undefined) return {};
+  if (!isPlainObject(input)) throw invalidMarquee('expected an object keyed by language.');
+
+  const result: MarqueeMap = {};
+  for (const [locale, value] of Object.entries(input)) {
+    if (!(TEMPLATE_LOCALES as readonly string[]).includes(locale)) {
+      throw invalidMarquee(`unknown language "${locale}".`);
+    }
+    if (!Array.isArray(value)) throw invalidMarquee(`"${locale}" must be a list of strings.`);
+    if (value.length > MAX_MARQUEE_ITEMS) {
+      throw invalidMarquee(`"${locale}" has too many items (max ${MAX_MARQUEE_ITEMS}).`);
+    }
+
+    const items: string[] = [];
+    for (const raw of value) {
+      if (typeof raw !== 'string') throw invalidMarquee(`"${locale}" items must be strings.`);
+      const trimmed = raw.trim();
+      if (trimmed.length > MAX_MARQUEE_ITEM_LEN) {
+        throw invalidMarquee(`"${locale}" has an item that is too long (max ${MAX_MARQUEE_ITEM_LEN} characters).`);
+      }
+      if (trimmed) items.push(trimmed);
+    }
+    if (items.length > 0) result[locale as TemplateLocale] = items;
+  }
+  return result;
+}
+
+/** Reads whatever is stored in the Json column back into the validated shape, ignoring anything corrupt. */
+function parseStoredMarquee(value: unknown): MarqueeMap {
+  try {
+    return normalizeMarquee(value);
+  } catch {
+    return {};
+  }
+}
+
 export interface ContactSettings {
   whatsapp: string;
   sms: string;
   email: string;
   templates: TemplatesMap;
+  marquee: MarqueeMap;
 }
 
 @Injectable()
@@ -169,24 +222,32 @@ export class SettingsService {
       sms: row?.sms ?? '',
       email: row?.email ?? '',
       templates: parseStoredTemplates(row?.messageTemplates),
+      marquee: parseStoredMarquee(row?.marquee),
     };
   }
 
   async updateContact(
-    input: Partial<{ whatsapp: string; sms: string; email: string; templates: unknown }>,
+    input: Partial<{ whatsapp: string; sms: string; email: string; templates: unknown; marquee: unknown }>,
     actorId: string,
   ): Promise<ContactSettings> {
-    const data: { whatsapp?: string; sms?: string; email?: string; messageTemplates?: TemplatesMap } = {};
+    const data: {
+      whatsapp?: string;
+      sms?: string;
+      email?: string;
+      messageTemplates?: TemplatesMap;
+      marquee?: MarqueeMap;
+    } = {};
     if (input.whatsapp !== undefined) data.whatsapp = normalizeWhatsapp(input.whatsapp);
     if (input.sms !== undefined) data.sms = normalizePhone(input.sms);
     if (input.email !== undefined) data.email = normalizeEmail(input.email);
-    // Whole-object replace (not a merge): the admin UI always sends its full, current template state.
+    // Whole-object replace (not a merge): the admin UI always sends its full, current template/marquee state.
     if (input.templates !== undefined) data.messageTemplates = normalizeTemplates(input.templates);
+    if (input.marquee !== undefined) data.marquee = normalizeMarquee(input.marquee);
 
     const row = await this.prisma.siteSettings.upsert({
       where: { id: 'main' },
       update: data,
-      create: { id: 'main', whatsapp: '', sms: '', email: '', messageTemplates: {}, ...data },
+      create: { id: 'main', whatsapp: '', sms: '', email: '', messageTemplates: {}, marquee: {}, ...data },
     });
     if (Object.keys(data).length > 0) {
       await this.audit.record({
@@ -201,6 +262,7 @@ export class SettingsService {
       sms: row.sms,
       email: row.email,
       templates: parseStoredTemplates(row.messageTemplates),
+      marquee: parseStoredMarquee(row.marquee),
     };
   }
 }

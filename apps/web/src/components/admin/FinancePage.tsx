@@ -28,9 +28,9 @@ const COLORS = ['#e0bd7a', '#6e9be0', '#a37bff', '#5fd0a8', '#f08fa9', '#7d8aa6'
 function Kpi({ icon, label, children, note, accent }: { icon: ReactNode; label: string; children: ReactNode; note?: ReactNode; accent?: boolean }) {
   return (
     <motion.div variants={item}>
-      <div className={`relative glass-strong h-full rounded-3xl p-5 ${accent ? 'gold-border' : ''}`}>
+      <div className={`relative glass-strong h-full min-w-0 rounded-3xl p-5 ${accent ? 'gold-border' : ''}`}>
         <span className="grid h-10 w-10 place-items-center rounded-2xl bg-gold-400/15 text-gold-300">{icon}</span>
-        <p className="mt-4 font-display text-2xl font-semibold leading-none tabular-nums text-pearl sm:text-3xl">{children}</p>
+        <p className="mt-4 break-words font-display text-2xl font-semibold leading-none tabular-nums text-pearl sm:text-3xl">{children}</p>
         <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-pearl/45">{label}</p>
         {note && <div className="mt-2 text-xs">{note}</div>}
       </div>

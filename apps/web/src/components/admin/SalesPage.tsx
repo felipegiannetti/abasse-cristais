@@ -216,8 +216,8 @@ export function SalesPage() {
                     </p>
                   )}
                 </div>
-                <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end sm:gap-1.5">
-                  <span className="font-display text-2xl text-gold-300">{usd(s.totalCents)}</span>
+                <div className="flex min-w-0 items-center justify-between gap-4 sm:flex-col sm:items-end sm:gap-1.5">
+                  <span className="min-w-0 break-words font-display text-2xl text-gold-300">{usd(s.totalCents)}</span>
                   <span className={`rounded-md border px-3 py-1 text-xs font-semibold ${STATUS_STYLE[s.status]}`}>{STATUS_LABELS[s.status]}</span>
                 </div>
               </Link>
